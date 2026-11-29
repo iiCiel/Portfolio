@@ -19,11 +19,11 @@ export const featured: Project = {
   summary:
     "A pixel-art browser game where you spend a week as the junior security analyst at a fictional insurance company. You triage the inbox, hunt through SIEM logs and a working terminal, take the phone calls, and see what each choice costs the company.",
   built: [
-    "The Week: five days with one attacker group. Phishing and a Tor brute force on Monday, MFA fatigue, SQL injection, a vendor email compromise, then Friday ransomware with three endings decided by your backup choices.",
     "16 Case Files: 12 real breaches rebuilt from public reports (Uber, MGM, Colonial Pipeline, SolarWinds and more) and 4 labs. Each ends with the real timeline and the MITRE ATT&CK techniques with fixes.",
-    "Red team engagement: a scripted attacker terminal with 8 ATT&CK-tagged moves from recon to a proof flag, then a SOC debrief where you find the log line each move left in a 123-event SIEM.",
+    "Red team engagement: 5 scripted pentests (external, web SQL injection, phishing, AWS cloud, Active Directory) in an attacker terminal where every move carries its ATT&CK technique, then a SOC debrief where you find the log line each move left behind.",
+    "Competitions: hands-on practice rounds for CCDC (harden a small business from its own terminals while a red team attacks) and CPTC (run the pentest in a Kali terminal, then write the report).",
     "Simulated tools: a Splunk-style SPL console, an Ubuntu shell with grep, awk, sed and jq, PowerShell with the Active Directory cmdlets, and working aws and az CLIs.",
-    "Every decision is graded against a CompTIA Security+ (SY0-701) objective. 223 unit tests plus browser smoke tests that play the days and cases end to end.",
+    "Every decision is graded against a CompTIA Security+ (SY0-701) objective. 717 unit tests plus browser smoke tests that play the days and cases end to end.",
   ],
   stack: ["Phaser 3", "Vite", "JavaScript", "Tiled", "Web Audio", "Playwright", "GitHub Actions"],
   links: [
@@ -34,9 +34,9 @@ export const featured: Project = {
     {
       src: coTitle,
       srcSm: coTitleSm,
-      w: 1440,
-      h: 900,
-      alt: "Cyber Office title screen: pixel-art office behind a menu with Start Monday, Case Files, Red team engagement and Difficulty, next to a whiteboard listing Monday to Friday.",
+      w: 1920,
+      h: 1200,
+      alt: "Cyber Office title screen: a pixel-art office behind a menu with Start Monday, Case Files, Red team engagement, Competitions and Difficulty, next to a whiteboard listing Monday to Friday.",
       caption: "Title screen. Pick a weekday, a real-breach case file or the red team engagement.",
     },
     {
@@ -57,6 +57,15 @@ export const featured: Project = {
     },
   ],
 };
+
+// The five days of the main campaign, as the game's own whiteboard lists them.
+export const week: { day: string; title: string; what: string }[] = [
+  { day: "Monday", title: "First day", what: "Phishing, a 3 AM brute force from a Tor exit node, a vishing call and a USB stick left in the parking lot." },
+  { day: "Tuesday", title: "Push it", what: "MFA fatigue, a macro-laden invoice, a QR-code phish and the helpdesk ticket queue." },
+  { day: "Wednesday", title: "The portal", what: "SQL injection on the customer portal, investigated in the SIEM and a working terminal." },
+  { day: "Thursday", title: "Follow the money", what: "A vendor email compromise, a service account moving data out and backups that keep failing." },
+  { day: "Friday", title: "The big one", what: "Ransomware with a live damage counter. Your backup choices all week decide which of three endings you get." },
+];
 
 export const projects: Project[] = [
   {

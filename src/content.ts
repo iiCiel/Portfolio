@@ -1,6 +1,8 @@
 // Every fact on this page comes from Soliman's master resume notes or the
 // project repos. Don't add numbers, employers or certs that aren't in those.
 
+export const gameUrl: string = import.meta.env.VITE_GAME_URL ?? "https://iiciel.github.io/cyber-office/";
+
 export const contact = {
   email: "solimansultan59@gmail.com",
   linkedin: "https://www.linkedin.com/in/soliman-alktaifan",
