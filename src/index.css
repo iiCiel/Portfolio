@@ -1145,23 +1145,33 @@ html:has(.theater[open]) {
 }
 
 .theater-name {
+  margin-right: auto;
   font-family: var(--pix);
   font-size: 2rem;
   line-height: 1;
   color: var(--paper);
+  white-space: nowrap;
   -webkit-font-smoothing: none;
 }
 
 .theater-hint {
-  margin-right: auto;
+  flex: 1;
+  min-width: 0;
   font-size: 0.9375rem;
   color: var(--dim);
+}
+
+@media (max-width: 74.99rem) {
+  .theater-hint {
+    display: none;
+  }
 }
 
 .theater-bar a {
   font-family: var(--pix);
   font-size: 1.5rem;
   line-height: 1;
+  white-space: nowrap;
   -webkit-font-smoothing: none;
 }
 
