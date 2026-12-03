@@ -13,6 +13,7 @@ import tableLong from "../assets/sprites/table-long.png";
 import { certs, contact, experience, facts, gameUrl, labs, record, skills } from "./content";
 import { featured, projects, week } from "./projects";
 import type { Project, Shot } from "./content";
+import { TicTacToe } from "./TicTacToe";
 
 /*
   The page borrows its world from Cyber Office, the game at the top of it:
@@ -250,6 +251,7 @@ function TopBar() {
 
 function Hero({ onPlay }: { onPlay: (e: MouseEvent<HTMLAnchorElement>) => void }) {
   const cover = featured.shots[0];
+  const actor = useRef<HTMLDivElement>(null);
   return (
     <section className="hero" aria-labelledby="name">
       <div className="wrap hero-grid">
@@ -267,9 +269,17 @@ function Hero({ onPlay }: { onPlay: (e: MouseEvent<HTMLAnchorElement>) => void }
               <span>Email me</span>
             </a>
           </div>
+          <TicTacToe actor={actor} />
         </div>
         <div className="scene">
-          <div className="analyst" style={{ backgroundImage: `url(${player})` }} aria-hidden="true" />
+          <div className="analyst" ref={actor} aria-hidden="true">
+            <div className="analyst-body" style={{ backgroundImage: `url(${player})` }} />
+            <span className="analyst-dots">
+              <i />
+              <i />
+              <i />
+            </span>
+          </div>
           <div className="station">
             <div className="monitor">
               <a

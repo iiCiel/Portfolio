@@ -42,13 +42,30 @@ still going on. Nothing else is amber.
 - Section heads carry a piece of office furniture as their marker
   (desk, rack, coffee machine, meeting table, bookshelf).
 
-**Motion: two moments, nothing else**
+**Motion: three moments, nothing else**
 - On load the analyst walks in to the desk (the game's own walk cycle) and turns
   to face the visitor.
 - Play Cyber Office grows the monitor into a full-window game (`<dialog>` plus an
   iframe of the live game, same origin). Below 960px wide, on touch, or in a short
   window the same link just opens the game.
-- Both are off with reduced motion.
+- The game on the wall (below): he only moves when the visitor has made a move.
+- All three are off with reduced motion (the O then just appears).
+
+**Tic-tac-toe on the wall** (`src/TicTacToe.tsx`, rules in `src/ttt.ts`; asked for
+by Soliman, 2026-12-02: "I can place X and then he will move and he will place the O")
+- It is drawn in marker on the whiteboard wall like everything else: the visitor's X
+  in marker blue, his O the red circle a result gets, a struck line through three.
+- After each X he thinks for a second (a hand on his head and three dots in a boxy
+  bubble), walks to the square, turns to the wall, hops to its height, circles it and
+  walks back. He turns his back when he loses and hops twice when he wins.
+- The grid hangs so its bottom row is at his head height. With two columns it sits at
+  the bottom of the text column, just left of where he stands. In one column it sits
+  on the wall above the left end of the monitor and he stands on top of the monitor.
+  The code measures where the square is, so only the CSS knows about the two layouts.
+- He takes a win, blocks a row of two, and otherwise plays the best move two times in
+  three: a visitor who sets up a fork can beat him. Don't make him perfect.
+- The thinking pose is the one frame not exported from the game: frame 10 of
+  `assets/sprites/player.png`, redrawn from the front frame with the same palette.
 
 **Don't add:** gradients, glows, blur, rounded cards, icon libraries, a second
 accent colour, fade-in-on-scroll, uppercase tracked labels, or art that isn't from

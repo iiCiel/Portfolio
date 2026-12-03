@@ -304,6 +304,7 @@ a {
 /* ---------- Hero: wall, desk, monitor ---------- */
 
 .hero {
+  --c: 3.5rem; /* one square of the game on the wall */
   padding-top: clamp(2rem, min(6vw, 7svh), 5.5rem);
   overflow-x: clip;
 }
@@ -325,8 +326,12 @@ a {
   line-height: 0.74;
 }
 
+/* Full height of the row, so the game at the bottom of it hangs just above the floor the analyst walks on. */
 .hero-copy {
-  align-self: start;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .lede {
@@ -433,20 +438,101 @@ a {
   width: calc(4 * var(--u));
 }
 
-/* The game's player sprite: nine 12 by 16 frames in a row
-   (front, back and side; idle, step, step). */
+/* The game's player sprite: nine 12 by 16 frames in a row (front, back and side; idle, step, step),
+   and a tenth drawn for this page from the front frame: a hand on his head, for thinking.
+   The outer box travels, the inner one is the sprite. */
 .analyst {
   position: absolute;
+  z-index: 2;
   left: calc(-15 * var(--u));
   bottom: 0;
   width: calc(12 * var(--u));
   height: calc(16 * var(--u));
-  background-size: calc(108 * var(--u)) calc(16 * var(--u));
+  pointer-events: none;
+  animation: walk-in 2.4s linear both;
+}
+
+.analyst-body {
+  width: 100%;
+  height: 100%;
+  background-size: calc(120 * var(--u)) calc(16 * var(--u));
   background-position: 0 0;
   image-rendering: pixelated;
-  animation:
-    walk-in 2.4s linear both,
-    stride 0.4s step-end 6;
+  animation: stride 0.4s step-end 6;
+}
+
+/* Once he has a square to mark, TicTacToe.tsx moves him and says which way he faces. */
+.analyst.is-playing,
+.analyst.is-playing .analyst-body {
+  animation: none;
+}
+
+.analyst-body.is-back {
+  background-position: calc(-36 * var(--u)) 0;
+}
+
+.analyst-body.is-left,
+.analyst-body.is-right {
+  background-position: calc(-72 * var(--u)) 0;
+}
+
+.analyst-body.is-left {
+  transform: scaleX(-1);
+}
+
+.analyst-body.is-think {
+  background-position: calc(-108 * var(--u)) 0;
+}
+
+/* The three dots over his head while he thinks: a boxy bubble like the game's, one dot at a time. */
+.analyst-dots {
+  position: absolute;
+  left: var(--u);
+  bottom: calc(100% + 3 * var(--u));
+  display: none;
+  gap: var(--u);
+  padding: var(--u);
+  background: var(--paper);
+  box-shadow: 0 0 0 var(--u) var(--outline);
+}
+
+.analyst-dots::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + var(--u));
+  left: calc(2 * var(--u));
+  width: calc(2 * var(--u));
+  height: var(--u);
+  background: var(--outline);
+}
+
+.analyst-dots i {
+  width: calc(2 * var(--u));
+  height: calc(2 * var(--u));
+  background: var(--outline);
+  animation: dot 1ms step-end both;
+}
+
+.analyst-dots i:nth-child(2) {
+  animation-delay: 280ms;
+}
+
+.analyst-dots i:nth-child(3) {
+  animation-delay: 560ms;
+}
+
+.analyst.is-thinking .analyst-dots {
+  display: flex;
+}
+
+@keyframes dot {
+  from {
+    opacity: 0;
+  }
+}
+
+.analyst.is-playing .analyst-body.is-walking {
+  animation: stride 0.4s step-end infinite;
 }
 
 @keyframes walk-in {
@@ -468,6 +554,178 @@ a {
   75% {
     background-position: calc(-72 * var(--u)) 0;
   }
+}
+
+/* ---------- Tic-tac-toe on the wall ----------
+   Drawn in marker like the rest of the board: the visitor's X in blue, the analyst's O the red
+   circle a result gets. It hangs so that its bottom row is at his head height: he reaches that
+   one from the floor and hops for the other two. */
+
+.ttt {
+  position: relative;
+  align-self: flex-end;
+  margin: auto 3rem calc(7 * 6px) 0;
+  padding-top: 1.75rem;
+}
+
+.ttt-board {
+  position: relative;
+  display: grid;
+  width: calc(3 * var(--c));
+  grid-template-columns: repeat(3, var(--c));
+  grid-auto-rows: var(--c);
+  background:
+    linear-gradient(var(--ink) 0 0) calc(var(--c) - 2px) 0 / 4px 100% no-repeat,
+    linear-gradient(var(--ink) 0 0) calc(2 * var(--c) - 2px) 0 / 4px 100% no-repeat,
+    linear-gradient(var(--ink) 0 0) 0 calc(var(--c) - 2px) / 100% 4px no-repeat,
+    linear-gradient(var(--ink) 0 0) 0 calc(2 * var(--c) - 2px) / 100% 4px no-repeat;
+}
+
+.ttt-cell {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: default;
+}
+
+.ttt-cell:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -5px;
+}
+
+.ttt-mark {
+  width: 70%;
+  height: 70%;
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: square;
+  overflow: visible;
+}
+
+.ttt-mark path,
+.ttt-win path {
+  stroke-dasharray: 1;
+  animation: ttt-draw 240ms var(--out) both;
+}
+
+.ttt-mark path + path {
+  animation-delay: 140ms;
+}
+
+.ttt-x {
+  stroke: var(--blue);
+}
+
+.ttt-o {
+  stroke: var(--red);
+  stroke-width: 4.5;
+}
+
+.ttt-o path {
+  animation-duration: 320ms;
+}
+
+@keyframes ttt-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* An open square shows a faint X under the pointer while it is the visitor's turn. */
+.ttt-ghost {
+  stroke: var(--blue);
+  opacity: 0;
+}
+
+.ttt-ghost path {
+  animation: none;
+}
+
+.ttt[data-phase="you"] .ttt-cell:has(.ttt-ghost) {
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ttt[data-phase="you"] .ttt-cell:hover .ttt-ghost {
+    opacity: 0.22;
+  }
+}
+
+.ttt-win {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 0.09;
+  stroke-linecap: square;
+  pointer-events: none;
+}
+
+.ttt-win path {
+  animation-duration: 380ms;
+  animation-delay: 260ms;
+}
+
+/* The running score, once a game has been finished: above the grid here, under it in one column. */
+.ttt-score {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 1.25rem;
+  height: 1.75rem;
+  font-family: var(--pix);
+  font-size: 1.375rem;
+  line-height: 1.5rem;
+  white-space: nowrap;
+  color: var(--ink-2);
+  -webkit-font-smoothing: none;
+}
+
+/* Whose move it is, written in the strip of wall between the grid and the floor. */
+.ttt-say {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  height: calc(7 * 6px);
+  font-family: var(--pix);
+  font-size: 1.5rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ink);
+  -webkit-font-smoothing: none;
+}
+
+.ttt-again {
+  min-height: 2.75rem;
+  margin: -0.5rem 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ttt-again:hover {
+    color: var(--red);
+  }
+}
+
+.ttt-again:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
 /* ---------- At a glance: on the carpet ---------- */
@@ -1204,6 +1462,12 @@ html:has(.theater[open]) {
 
 /* ---------- Narrower windows ---------- */
 
+@media (min-width: 64rem) and (max-width: 79.99rem), (min-width: 64rem) and (max-height: 47.99rem) {
+  .hero {
+    --c: 3rem;
+  }
+}
+
 @media (max-width: 63.99rem) {
   .hero-grid,
   .co-top,
@@ -1224,17 +1488,43 @@ html:has(.theater[open]) {
     display: block;
   }
 
-  .hero-copy {
-    padding-bottom: 1.5rem;
+  /* One column: the game goes on the wall above the left end of the monitor, and the analyst stands
+     on top of the monitor beside it and walks along its edge. */
+  .hero {
+    --c: 3.75rem;
+  }
+
+  .ttt {
+    align-self: flex-start;
+    margin: 2rem 0 0;
+    padding-top: 0;
+  }
+
+  .ttt-say {
+    position: static;
+    height: auto;
+    min-height: 2.75rem;
+  }
+
+  .ttt-score {
+    top: 100%;
+    right: auto;
+    left: 0;
+    line-height: 1.75rem;
   }
 
   .scene {
     --u: 5px;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .analyst {
-    position: static;
+    left: calc(3 * var(--c) + 3 * var(--u));
+    bottom: 100%;
+    animation: none;
+  }
+
+  .analyst-body {
     animation: none;
   }
 
@@ -1305,7 +1595,15 @@ html:has(.theater[open]) {
   }
 
   .scene {
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    --c: 3.25rem;
+  }
+
+  .analyst {
+    --u: 4px;
   }
 
   .bar a {
@@ -1367,7 +1665,11 @@ html:has(.theater[open]) {
     scroll-behavior: auto;
   }
 
-  .analyst {
+  .analyst,
+  .analyst-body,
+  .analyst-dots i,
+  .ttt-mark path,
+  .ttt-win path {
     animation: none;
   }
 
@@ -1379,6 +1681,7 @@ html:has(.theater[open]) {
 @media print {
   .bar,
   .scene,
+  .ttt,
   .theater,
   .contact-scene {
     display: none;
