@@ -269,8 +269,8 @@ function Hero({ onPlay }: { onPlay: (e: MouseEvent<HTMLAnchorElement>) => void }
               <span>Email me</span>
             </a>
           </div>
-          <TicTacToe actor={actor} />
         </div>
+        <TicTacToe actor={actor} />
         <div className="scene">
           <div className="analyst" ref={actor} aria-hidden="true">
             <div className="analyst-body" style={{ backgroundImage: `url(${player})` }} />

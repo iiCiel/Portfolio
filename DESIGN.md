@@ -58,10 +58,19 @@ by Soliman, 2026-12-02: "I can place X and then he will move and he will place t
 - After each X he thinks for a second (a hand on his head and three dots in a boxy
   bubble), walks to the square, turns to the wall, hops to its height, circles it and
   walks back. He turns his back when he loses and hops twice when he wins.
-- The grid hangs so its bottom row is at his head height. With two columns it sits at
-  the bottom of the text column, just left of where he stands. In one column it sits
-  on the wall above the left end of the monitor and he stands on top of the monitor.
-  The code measures where the square is, so only the CSS knows about the two layouts.
+- The grid hangs so its bottom row is at his head height. Three layouts, all in CSS
+  (the code measures where the square is, so it doesn't care):
+  - 80rem and wider: the grid is on the right of the wall at his scale (a square is
+    about as wide as he is, up to as tall), the desk sits left of it and he stands
+    between the two. Soliman, on a wide screen: "he is much larger than the X and O
+    game ... move them to the left a bit and make it larger and make it on the right".
+    The row runs past the page's right margin into the spare wall, so on a big screen
+    the monitor keeps its size; on a laptop it is narrower than it used to be. The
+    plant is left out here to give that width to the monitor.
+  - 64rem to 80rem: no room for that, so the grid stays small at the bottom of the
+    text column, just left of where he stands.
+  - One column: on the wall above the left end of the monitor, and he stands on top
+    of the monitor.
 - He takes a win, blocks a row of two, and otherwise plays the best move two times in
   three: a visitor who sets up a fork can beat him. Don't make him perfect.
 - The thinking pose is the one frame not exported from the game: frame 10 of
