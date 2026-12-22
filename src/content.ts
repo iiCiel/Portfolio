@@ -13,10 +13,10 @@ export const contact = {
 
 export const facts: { term: string; detail: string }[] = [
   { term: "Studying", detail: "B.S. Cybersecurity, University of Akron" },
-  { term: "Record", detail: "4.0 GPA, President's List" },
-  { term: "Graduating", detail: "December 2027" },
-  { term: "Working", detail: "MSP intern at TechnologyXperts (TXI), Beachwood, OH" },
-  { term: "Looking for", detail: "Security internships and co-ops in 2027" },
+  { term: "Record", detail: "3.96 GPA, President's List" },
+  { term: "Graduating", detail: "2027" },
+  { term: "Working", detail: "Software Development Student Assistant, University of Akron" },
+  { term: "Looking for", detail: "Security internships, co-ops and entry-level roles in 2027" },
   { term: "Based in", detail: "Akron, Ohio. Open to relocating." },
 ];
 
@@ -89,16 +89,6 @@ export const labs: LabEntry[] = [
 ];
 
 export const experience = [
-  {
-    role: "MSP Intern",
-    org: "TechnologyXperts, Inc. (TXI)",
-    place: "Beachwood, OH",
-    when: "Oct 2026 to now",
-    points: [
-      "Part time. I train alongside MSP staff on help desk troubleshooting, IT systems and networking support for business clients.",
-      "Building hands-on skills in security monitoring, cloud and backup and disaster recovery.",
-    ],
-  },
   {
     role: "Software Development Student Assistant",
     org: "University of Akron, College of Business Computer Labs",
