@@ -334,7 +334,7 @@ function Contact() {
       </h2>
       <div className="section-body">
         <p className="contact-lede">
-          Hiring for a security internship or co-op in 2027? Email me. If you want my resume, ask and I'll
+          Hiring a security intern or entry-level analyst in 2027? Email me. If you want my resume, ask and I'll
           send the current PDF.
         </p>
         <p>
